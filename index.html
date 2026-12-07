@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Karnika P., a Computer Science Engineering student at V.S.B Engineering College.">
+  <meta name="author" content="Karnika P.">
+  <title>Karnika P. | Computer Science Engineering Student | Portfolio</title>
+  <style>
+    :root {
+      --ink: #1e293b;
+      --muted: #475569;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --primary: #4338ca;
+      --accent: #0d9488;
+      --dark: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    /* Header */
+    header {
+      padding: 3rem 1.25rem 3.25rem;
+      text-align: center;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 60%, #0d9488 100%);
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .eyebrow {
+      margin: 1rem 0 0;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    h1 { margin: 0.2rem 0; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.15; }
+
+    .tagline { margin: 0; font-size: 1.25rem; font-weight: 600; color: #99f6e4; }
+
+    .header-text { max-width: 560px; margin: 1rem auto 0; opacity: 0.92; }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--dark);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0.6rem 1rem;
+      list-style: none;
+    }
+
+    nav a {
+      display: block;
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      color: #e2e8f0;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover,
+    nav a:focus-visible { background: var(--accent); color: #ffffff; }
+
+    /* Main content */
+    main { max-width: 1000px; margin: 0 auto; padding: 0 1.25rem 2.5rem; }
+
+    section { padding-top: 2.75rem; scroll-margin-top: 3.5rem; }
+
+    h2 { margin: 0 0 1.25rem; font-size: 1.9rem; color: var(--dark); }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 4px;
+      margin-top: 0.35rem;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    h3 { margin: 0 0 0.5rem; font-size: 1.25rem; color: var(--primary); }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; align-items: start; }
+
+    .panel {
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    dt { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+    dd { margin: 0 0 0.9rem; font-weight: 600; }
+
+    dd:last-child { margin-bottom: 0; }
+
+    .about-text p { margin: 0 0 1rem; color: var(--muted); }
+
+    /* Skills */
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.8rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills-list li {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      background: var(--card);
+      font-weight: 600;
+    }
+
+    /* Projects */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--accent);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14); }
+
+    .card p { margin: 0 0 1rem; color: var(--muted); }
+
+    .card-label { margin-top: auto; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+
+    .tags li { padding: 0.2rem 0.7rem; border-radius: 999px; background: #e0e7ff; color: #3730a3; font-size: 0.85rem; font-weight: 600; }
+
+    /* Contact */
+    form { max-width: 640px; }
+
+    .demo-note {
+      margin: 0 0 1.25rem;
+      padding: 0.75rem 1rem;
+      border-left: 5px solid #f59e0b;
+      border-radius: 8px;
+      background: #fffbeb;
+      color: #78350f;
+      font-size: 0.95rem;
+    }
+
+    label { display: block; margin: 1rem 0 0.35rem; font-weight: 600; }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font: inherit;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    textarea { resize: vertical; }
+
+    input:focus,
+    textarea:focus,
+    button:focus-visible { outline: 3px solid #a5b4fc; border-color: var(--primary); }
+
+    button {
+      margin-top: 1.25rem;
+      padding: 0.8rem 2rem;
+      border: 0;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover { background: #3730a3; }
+
+    .sent-message {
+      display: none;
+      max-width: 640px;
+      margin: 1rem 0 0;
+      padding: 0.75rem 1rem;
+      border-left: 5px solid var(--accent);
+      border-radius: 8px;
+      background: #ccfbf1;
+      color: #134e4a;
+    }
+
+    .sent-message:target { display: block; }
+
+    /* Footer */
+    footer { padding: 2rem 1.25rem; text-align: center; color: #cbd5e1; background: var(--dark); }
+
+    footer p { margin: 0.3rem 0; }
+
+    footer strong { color: #ffffff; }
+
+    footer a { color: #99f6e4; }
+
+    /* Responsive layout */
+    @media (max-width: 720px) {
+      .about-grid { grid-template-columns: 1fr; }
+      section { padding-top: 2.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, nav a, button { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="home">
+    <img class="avatar" width="110" height="110"
+         src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Ccircle%20cx='60'%20cy='60'%20r='60'%20fill='%23ffffff'/%3E%3Ctext%20x='60'%20y='77'%20font-family='Arial,sans-serif'%20font-size='46'%20font-weight='700'%20text-anchor='middle'%20fill='%234338ca'%3EKP%3C/text%3E%3C/svg%3E"
+         alt="Monogram badge showing the initials KP for Karnika P.">
+    <p class="eyebrow">Welcome to my portfolio</p>
+    <h1>Karnika P.</h1>
+    <p class="tagline">Computer Science Engineering Student</p>
+    <p class="header-text">Passionate about software development, problem-solving and building technology that makes a real difference.</p>
+  </header>
+
+  <!-- Navigation menu -->
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- About section -->
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="about-grid">
+        <aside class="panel" aria-label="Quick facts">
+          <dl>
+            <dt>Name</dt>
+            <dd>Karnika P.</dd>
+            <dt>Education</dt>
+            <dd>B.E. Computer Science and Engineering</dd>
+            <dt>College</dt>
+            <dd>V.S.B Engineering College</dd>
+          </dl>
+        </aside>
+        <div class="about-text">
+          <p>Hello! I am <strong>Karnika P.</strong>, a Computer Science and Engineering student at V.S.B Engineering College. I am passionate about software development, programming and technology, and I enjoy breaking down complex problems into clear, logical solutions.</p>
+          <p>I am always interested in learning new technologies and strengthening my technical foundation. My goal is to develop real-world software solutions that are useful, reliable and easy to use.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills section -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="skills-list">
+        <li>Java</li>
+        <li>Python</li>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>SQL</li>
+        <li>React</li>
+        <li>Database Management</li>
+      </ul>
+    </section>
+
+    <!-- Projects section -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="cards">
+
+        <article class="card">
+          <h3>AgriPilot AI</h3>
+          <p>An AI-powered agricultural decision-support platform designed to help farmers with crop recommendations, market information and agricultural decision-making.</p>
+          <p class="card-label">Relevant Skills</p>
+          <ul class="tags">
+            <li>AI/ML</li>
+            <li>Python</li>
+            <li>Database Management</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>SafeSphere AI</h3>
+          <p>An AI-powered cybersecurity platform designed to help users identify potential digital scams, detect suspicious activities and improve online safety.</p>
+          <p class="card-label">Relevant Skills</p>
+          <ul class="tags">
+            <li>AI/ML</li>
+            <li>Python</li>
+            <li>Cybersecurity</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>SkillBridge AI</h3>
+          <p>A platform designed to connect academic learning with industry requirements through skill mapping, internship opportunities and placement-readiness support.</p>
+          <p class="card-label">Relevant Skills</p>
+          <ul class="tags">
+            <li>AI/ML</li>
+            <li>Web Development</li>
+            <li>SQL</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Contact section -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="demo-note"><strong>Note:</strong> This form is a frontend demonstration only. It does not send messages to a backend or store any data.</p>
+      <form action="#form-sent" method="get">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" minlength="2" maxlength="60" autocomplete="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message here" minlength="10" maxlength="500" required></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+      <p id="form-sent" class="sent-message" role="status">Thank you! This is a demo form, so your message was not sent anywhere.</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>Karnika P.</strong> &ndash; Computer Science Engineering Student</p>
+    <p>Thank you for visiting my portfolio. I look forward to learning, building and growing with every opportunity.</p>
+    <p><small>&copy; 2026 Karnika P. All rights reserved.</small></p>
+    <p><a href="#home">Back to top</a></p>
+  </footer>
+
+</body>
+</html>
