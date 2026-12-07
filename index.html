@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,21 +7,34 @@
   <meta name="description" content="Portfolio of Karnika P., a Computer Science Engineering student.">
   <meta name="author" content="Karnika P.">
   <title>Karnika P. | Portfolio</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
+
 <body>
+
   <header id="home" class="site-header">
     <div class="avatar" aria-label="Initials KP">KP</div>
     <p class="eyebrow">Welcome to my portfolio</p>
     <h1>Karnika P.</h1>
     <p class="tagline">Computer Science Engineering Student</p>
-    <p class="header-text">Passionate about software development, problem-solving and building technology that makes a real difference.</p>
+    <p class="header-text">
+      Passionate about software development, problem-solving and building technology that makes a real difference.
+    </p>
   </header>
 
   <nav class="main-nav" aria-label="Main navigation">
+
+    <!-- Week 3 Feature 1: Dark/Light Mode -->
+    <button id="themeToggle" type="button" aria-pressed="false">
+      🌙 Dark Mode
+    </button>
+
     <ul>
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
@@ -31,75 +45,178 @@
   </nav>
 
   <main class="container">
+
     <section id="about" class="page-section">
       <h2>About Me</h2>
+
       <div class="about-grid">
         <aside class="panel" aria-label="Quick facts">
           <dl>
-            <dt>Name</dt><dd>Karnika P.</dd>
-            <dt>Education</dt><dd>B.E. Computer Science and Engineering</dd>
-            <dt>College</dt><dd>V.S.B Engineering College</dd>
+            <dt>Name</dt>
+            <dd>Karnika P.</dd>
+
+            <dt>Education</dt>
+            <dd>B.E. Computer Science and Engineering</dd>
+
+            <dt>College</dt>
+            <dd>V.S.B Engineering College</dd>
           </dl>
         </aside>
+
         <div class="about-text">
-          <p>Hello! I am <strong>Karnika P.</strong>, a Computer Science and Engineering student at V.S.B Engineering College. I am passionate about software development, programming and technology, and I enjoy breaking down complex problems into clear, logical solutions.</p>
-          <p>I am always interested in learning new technologies and strengthening my technical foundation. My goal is to develop real-world software solutions that are useful, reliable and easy to use.</p>
+          <p>
+            Hello! I am <strong>Karnika P.</strong>, a Computer Science and Engineering student at V.S.B Engineering College. I am passionate about software development, programming and technology, and I enjoy breaking down complex problems into clear, logical solutions.
+          </p>
+
+          <p>
+            I am always interested in learning new technologies and strengthening my technical foundation. My goal is to develop real-world software solutions that are useful, reliable and easy to use.
+          </p>
         </div>
       </div>
     </section>
 
     <section id="skills" class="page-section">
       <h2>Skills</h2>
+
       <ul class="skills-list">
-        <li>Java</li><li>Python</li><li>HTML</li><li>CSS</li>
-        <li>JavaScript</li><li>SQL</li><li>React</li><li>Database Management</li>
+        <li>Java</li>
+        <li>Python</li>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>SQL</li>
+        <li>React</li>
+        <li>Database Management</li>
       </ul>
     </section>
 
     <section id="projects" class="page-section">
       <h2>Projects</h2>
+
       <div class="project-grid">
+
         <article class="project-card">
           <h3>AgriPilot AI</h3>
-          <p>An AI-powered agricultural decision-support platform designed to help farmers with crop recommendations, market information and agricultural decision-making.</p>
+          <p>
+            An AI-powered agricultural decision-support platform designed to help farmers with crop recommendations, market information and agricultural decision-making.
+          </p>
+
           <p class="card-label">Relevant Skills</p>
-          <ul class="tags"><li>AI Integration</li><li>Web Development</li><li>Database Management</li></ul>
+
+          <ul class="tags">
+            <li>AI Integration</li>
+            <li>Web Development</li>
+            <li>Database Management</li>
+          </ul>
         </article>
+
         <article class="project-card">
           <h3>SafeSphere AI</h3>
-          <p>An AI-powered cybersecurity platform designed to help users identify potential digital scams, detect suspicious activities and improve online safety.</p>
+          <p>
+            An AI-powered cybersecurity platform designed to help users identify potential digital scams, detect suspicious activities and improve online safety.
+          </p>
+
           <p class="card-label">Relevant Skills</p>
-          <ul class="tags"><li>AI Integration</li><li>Cybersecurity</li><li>Web Development</li></ul>
+
+          <ul class="tags">
+            <li>AI Integration</li>
+            <li>Cybersecurity</li>
+            <li>Web Development</li>
+          </ul>
         </article>
+
         <article class="project-card">
           <h3>SkillBridge AI</h3>
-          <p>A platform designed to connect academic learning with industry requirements through skill mapping, internship opportunities and placement-readiness support.</p>
+          <p>
+            A platform designed to connect academic learning with industry requirements through skill mapping, internship opportunities and placement-readiness support.
+          </p>
+
           <p class="card-label">Relevant Skills</p>
-          <ul class="tags"><li>AI Integration</li><li>Web Development</li><li>SQL</li></ul>
+
+          <ul class="tags">
+            <li>AI Integration</li>
+            <li>Web Development</li>
+            <li>SQL</li>
+          </ul>
         </article>
+
       </div>
     </section>
 
     <section id="contact" class="page-section">
       <h2>Contact</h2>
-      <form class="contact-form" action="#form-sent" method="get">
+
+      <!-- Week 3 Feature 2: Email Validation -->
+      <form class="contact-form" id="contactForm" novalidate>
+
         <label for="name">Name</label>
-        <input type="text" id="name" name="name" placeholder="Your full name" minlength="2" maxlength="60" autocomplete="name" required>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Your full name"
+          minlength="2"
+          maxlength="60"
+          autocomplete="name"
+          required
+        >
+
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          aria-describedby="emailError"
+          required
+        >
+
+        <p id="emailError" class="email-error" role="alert" aria-live="polite"></p>
+
         <label for="message">Message</label>
-        <textarea id="message" name="message" rows="5" placeholder="Write your message here" minlength="10" maxlength="500" required></textarea>
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          placeholder="Write your message here"
+          minlength="10"
+          maxlength="500"
+          required
+        ></textarea>
+
         <button type="submit">Submit</button>
+
       </form>
-      <p id="form-sent" class="sent-message" role="status">Thank you! This is a demo form, so your message was not sent anywhere.</p>
+
+      <p id="form-sent" class="sent-message" role="status">
+        Thank you! This is a demo form, so your message was not sent anywhere.
+      </p>
     </section>
+
   </main>
 
   <footer class="site-footer">
     <p><strong>Karnika P.</strong> – Computer Science Engineering Student</p>
-    <p>Thank you for visiting my portfolio. I look forward to learning, building and growing with every opportunity.</p>
-    <p><small>&copy; 2026 Karnika P. All rights reserved.</small></p>
-    <p><a href="#home">Back to top</a></p>
+
+    <p>
+      Thank you for visiting my portfolio. I look forward to learning, building and growing with every opportunity.
+    </p>
+
+    <p>
+      <small>&copy; 2026 Karnika P. All rights reserved.</small>
+    </p>
   </footer>
+
+  <!-- Week 3 Feature 3: Back to Top Button -->
+  <button
+    id="backToTop"
+    type="button"
+    aria-label="Back to top"
+    title="Back to top"
+  >
+    ↑
+  </button>
+
 </body>
 </html>
